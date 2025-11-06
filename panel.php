@@ -11,7 +11,7 @@
                 setcookie("user", $_SESSION["user"], time()+180);
                 setcookie("password", $_SESSION["password"], time()+180);
             }
-            echo "<h1>¡Bienvenido ".$_SESSION["user"]."!&#x1F6D2;</h1>";
+            echo "<h1>¡Bienvenido ".$_SESSION["user"]."! &#x1F6D2;</h1>";
         } else {
             $validSession = false;
         }
@@ -47,6 +47,8 @@
             display: none;
             width: auto;
             height: auto;
+        }
+        td {
         }
         .mod-td input {
             height: 100%;
@@ -143,7 +145,7 @@
         #productos th {
             border-width: 2px;
             border-style: solid;
-            background-color: #407ebbff;
+            background-color: #6ca7ceff;
             color: #fff;
             border-color: #3e3e3eff;
         }
@@ -152,7 +154,7 @@
             padding-bottom: 2px;
         }
         #productos tr:nth-child(even) {
-            background-color: #bccadaff;
+            background-color: #b5e0e4ff;
         }
         .td-mid {
             border-bottom: solid;
@@ -206,11 +208,12 @@
 </head>
 <body>
     <form action="logout.php">
-        <input type="submit" class="btn-gris" value="Cerrar sesión">
+        <input type="submit" class="btn-gris" value="Cerrar sesión ➜]">
     </form>
     <button class="btn-verde" id="btnVerAdd" onclick="vistaAdd()">
-         Agregar producto
-        <img src="img/agregar.png" alt=""></button>
+        Agregar producto ➕
+       <!-- <img src="img/agregar.png" alt=""> -->
+    </button>
     <br><br>
     <form id="formAgregar" action="insertar.php" method="POST">
         <table id="addTable">
@@ -220,7 +223,7 @@
             </tr>
             <tr>
                 <td><label for="precio">Precio: </label></td>
-                <td class="td-derecha"><input id="precio" name="precio" class="addInput" type="number" placeholder="Precio" required min="0"></td>
+                <td class="td-derecha"><input id="precio" name="precio" class="addInput" type="number" step="0.01" placeholder="Precio" required min="0"></td>
             </tr>
             <tr>
                 <td><label for="nombre">Descripción: </label></td>
@@ -228,7 +231,7 @@
             </tr>
             <tr>
                 <td></td>
-                <td class="td-derecha"><input class="btn-verde" type="submit" value="Añadir &#10133;"></td>
+                <td class="td-derecha"><input class="btn-verde" type="submit" value="Añadir ✅"></td>
             </tr>
         </table>
         <br>
@@ -256,7 +259,7 @@
                         </td>
                         <td class="td-mid">
                             <div class="mod-norm<?php echo $producto[0] ?>"><?php echo $producto[2] ?></div>
-                            <div class="mod-td mod-td<?php echo $producto[0] ?>"><input name="precio" type="number" value="<?php echo $producto[2] ?>" required min="0"></div>
+                            <div class="mod-td mod-td<?php echo $producto[0] ?>"><input name="precio" type="number" step="0.01" value="<?php echo $producto[2] ?>" required min="0"></div>
                         </td>
                         <td class="td-fin">
                             <div class="mod-norm<?php echo $producto[0] ?>"><?php echo $producto[3] ?></div>
@@ -266,8 +269,8 @@
                     </form>
                     <td class="no-border">
                         <button class="btn-amarillo" id="btnMod<?php echo $producto[0] ?>" onclick="vistaMod(<?php echo $producto[0] ?>)">
-                            Modificar
-                         <img src="img/editar.png" alt="Modificar">
+                            Modificar📝
+                 <!--        <img src="img/editar.png" alt="Modificar"> -->
                         </button></td>
                     <form action="eliminar.php" method="POST">
                         <td class="no-border">
@@ -297,10 +300,10 @@
             let btn = document.getElementById("btnVerAdd")
             let addInputs = document.getElementsByClassName("addInput")
             if(viewHide(document.getElementById("formAgregar"), "block")) {
-                btn.textContent = "Cancelar X "
+                btn.textContent = "Cancelar ❌ "
                 btn.className = "btn-gris"
             } else {
-                btn.textContent = "+ Agregar producto"
+                btn.textContent = "Agregar producto ➕"
                 btn.className = "btn-verde"
                 for(let i=0; i<addInputs.length; i++) {
                     addInputs[i].value = ""
@@ -323,10 +326,10 @@
                 }
             }
             if(modText[0].style.display == "none") {
-                btn.textContent = "Cancelar X "
+                btn.textContent = "Cancelar ❌ "
                 btn.className = "btn-gris"
             } else {
-                btn.textContent = "? Modificar"
+                btn.textContent = "Modificar 📝 "
                 btn.className = "btn-amarillo"
                 for(let i=0; i<modInputs.length; i++) {
                     modInputs[i].firstChild.value = modText[i].textContent
